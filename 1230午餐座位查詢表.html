@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>12/30 午餐座位查詢表｜啟碁科技</title>
+<style>
+  :root {
+    --bg: #f6f4f0;
+    --surface: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --line: #e2dfd9;
+    --brand: #1f4e78;
+    --brand-soft: #e8f0f8;
+    --orange: #e8722a;
+    --orange-dark: #c95816;
+    --accent: #0f766e;
+    --highlight: #f59e0b;
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #163a5c 0%, #1f4e78 60%, #2a6394 100%);
+    color: #fff;
+    padding: 20px 24px 18px;
+    box-shadow: 0 4px 16px rgba(22, 58, 92, 0.18);
+  }
+  .header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .title-block h1 {
+    margin: 0;
+    font-size: 1.45rem;
+    letter-spacing: 0.02em;
+    font-weight: 700;
+  }
+  .title-block p {
+    margin: 4px 0 0;
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.82);
+  }
+  .stats {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .stat-pill {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.22);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    backdrop-filter: blur(4px);
+  }
+  .stat-pill strong { font-size: 1rem; margin-right: 3px; }
+
+  /* Controls */
+  .controls-wrap {
+    max-width: 1400px;
+    margin: 16px auto 0;
+    padding: 0 20px;
+  }
+  .controls {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .search-box {
+    flex: 1 1 280px;
+    position: relative;
+  }
+  .search-box input {
+    width: 100%;
+    padding: 11px 38px 11px 40px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 0.96rem;
+    outline: none;
+    transition: border-color .18s, box-shadow .18s;
+  }
+  .search-box input:focus {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px rgba(31, 78, 120, 0.14);
+  }
+  .search-icon {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 1rem;
+    pointer-events: none;
+  }
+  .clear-btn {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: #e2e8f0;
+    color: #475569;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: none;
+    font-size: 0.85rem;
+    line-height: 22px;
+    text-align: center;
+    padding: 0;
+  }
+  .clear-btn.show { display: block; }
+
+  select.dept-select {
+    padding: 11px 14px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 0.93rem;
+    background: #fff;
+    color: var(--ink);
+    min-width: 170px;
+    cursor: pointer;
+  }
+  .tabs {
+    display: flex;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 10px;
+    gap: 4px;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .tab-btn.active {
+    background: #fff;
+    color: var(--brand);
+    box-shadow: 0 2px 6px rgba(15,23,42,0.08);
+  }
+
+  /* Search results bar */
+  .search-results {
+    margin-top: 12px;
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 16px;
+    box-shadow: var(--shadow);
+  }
+  .search-results.show { display: block; }
+  .search-results-head {
+    font-size: 0.86rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .result-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-height: 180px;
+    overflow-y: auto;
+  }
+  .result-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 10px;
+    border: 1.5px solid #dbe4ee;
+    background: #f8fafc;
+    cursor: pointer;
+    transition: all .15s;
+    font-size: 0.9rem;
+  }
+  .result-chip:hover, .result-chip.active {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+    transform: translateY(-1px);
+  }
+  .chip-table {
+    background: var(--brand);
+    color: #fff;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+  }
+  .chip-dept {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  /* Main layout */
+  main {
+    max-width: 1400px;
+    margin: 16px auto 40px;
+    padding: 0 20px;
+  }
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* Floorplan layout */
+  .map-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 1080px) {
+    .map-layout { grid-template-columns: 1fr; }
+  }
+  .map-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    overflow-x: auto;
+  }
+  .map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 0.83rem;
+    color: var(--muted);
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .swatch {
+    width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid #cbd5e1;
+  }
+  .swatch.orange { background: var(--orange); border-color: var(--orange); }
+  .swatch.selected { background: #fef3c7; border-color: #d97706; }
+  .swatch.spare { background: #ecfdf5; border-color: #059669; }
+
+  /* SVG Floorplan */
+  svg#floorplan {
+    width: 100%;
+    min-width: 860px;
+    height: auto;
+    display: block;
+    user-select: none;
+  }
+  .zone-rect {
+    fill: var(--orange);
+    rx: 6;
+    ry: 6;
+  }
+  .zone-text {
+    fill: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    text-anchor: middle;
+    dominant-baseline: middle;
+    pointer-events: none;
+  }
+  .tbl-group {
+    cursor: pointer;
+    transition: opacity .2s;
+  }
+  .tbl-group.dimmed { opacity: 0.22; }
+  .tbl-shape {
+    fill: #ffffff;
+    stroke: var(--orange);
+    stroke-width: 2.2;
+    transition: fill .15s, stroke .15s, stroke-width .15s;
+  }
+  .tbl-group.grp-green .tbl-shape { fill: #f1f8ec; }
+  .tbl-group.grp-purple .tbl-shape { fill: #f3eff8; }
+  .tbl-group.grp-blue .tbl-shape { fill: #ebf4fc; }
+  .tbl-group.has-spare .tbl-shape { fill: #ecfdf5; stroke: #059669; }
+  .tbl-group:hover .tbl-shape {
+    fill: #fff7ed;
+    stroke: var(--brand);
+    stroke-width: 3;
+  }
+  .tbl-group.matched .tbl-shape {
+    fill: #fef3c7 !important;
+    stroke: #d97706 !important;
+    stroke-width: 3.5 !important;
+  }
+  .tbl-group.active .tbl-shape {
+    fill: #dbeafe !important;
+    stroke: var(--brand) !important;
+    stroke-width: 4 !important;
+  }
+  .tbl-id {
+    fill: #0f172a;
+    font-size: 14px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: middle;
+    pointer-events: none;
+  }
+  .tbl-sub {
+    fill: #64748b;
+    font-size: 11px;
+    font-weight: 600;
+    text-anchor: middle;
+    dominant-baseline: middle;
+    pointer-events: none;
+  }
+  .tbl-dept {
+    fill: #1f4e78;
+    font-size: 10px;
+    font-weight: 600;
+    text-anchor: middle;
+    dominant-baseline: middle;
+    pointer-events: none;
+  }
+
+  @keyframes pulseRing {
+    0% { stroke-opacity: 1; stroke-width: 4; }
+    50% { stroke-opacity: 0.35; stroke-width: 8; }
+    100% { stroke-opacity: 1; stroke-width: 4; }
+  }
+  .tbl-group.pulse .tbl-shape {
+    animation: pulseRing 1s ease-in-out 3;
+  }
+
+  /* Detail sidebar */
+  .detail-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 16px;
+  }
+  .detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+  }
+  .detail-title {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--brand);
+    margin: 0;
+  }
+  .detail-cap {
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+  }
+  .detail-empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 36px 12px;
+    font-size: 0.92rem;
+  }
+  .member-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .member-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    gap: 8px;
+  }
+  .member-item.hit {
+    background: #fef3c7;
+    border-color: #f59e0b;
+    font-weight: 700;
+  }
+  .member-name { font-size: 0.95rem; font-weight: 600; }
+  .member-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .badge {
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .badge-self { background: #fef08a; color: #854d0e; }
+  .badge-host { background: #dcfce7; color: #166534; }
+  .badge-dept { background: #e2e8f0; color: #334155; }
+
+  /* Grid view (by table) */
+  .table-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .t-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform .15s, border-color .15s;
+  }
+  .t-card:hover { transform: translateY(-2px); border-color: var(--brand); }
+  .t-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .t-card-id { font-size: 1.15rem; font-weight: 800; color: var(--brand); }
+  .t-card-cap { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+
+  /* List table view */
+  .list-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.93rem;
+  }
+  table.data-table th {
+    background: var(--brand);
+    color: #fff;
+    padding: 11px 14px;
+    text-align: left;
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+  }
+  table.data-table td {
+    padding: 9px 14px;
+    border-bottom: 1px solid #eef2f6;
+  }
+  table.data-table tr:hover td { background: #f8fafc; }
+  .table-link {
+    display: inline-block;
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .table-link:hover { background: var(--brand); color: #fff; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="title-block">
+      <h1>🍽️ 12/30 午餐座位查詢表（啟碁科技）</h1>
+      <p>輸入英文姓名、部門代碼或桌號即可快速定位，點擊平面圖桌位可查看同桌名單</p>
+    </div>
+    <div class="stats">
+      <div class="stat-pill"><strong>151</strong>人</div>
+      <div class="stat-pill"><strong>34</strong>桌</div>
+      <div class="stat-pill">總席位 <strong>153</strong>（預留 2 席）</div>
+    </div>
+  </div>
+</header>
+
+<div class="controls-wrap">
+  <div class="controls">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input id="searchInput" type="text" placeholder="搜尋姓名（如 Carole、Martin）、部門（如 JIR420）或桌號（如 B51）..." autocomplete="off" />
+      <button id="clearBtn" class="clear-btn" title="清除">×</button>
+    </div>
+    <select id="deptSelect" class="dept-select">
+      <option value="">全部部門（顯示全部）</option>
+    </select>
+    <div class="tabs">
+      <button class="tab-btn active" data-view="map">🗺️ 平面圖</button>
+      <button class="tab-btn" data-view="grid">🪑 依桌號</button>
+      <button class="tab-btn" data-view="list">📋 完整名單</button>
+    </div>
+  </div>
+
+  <div id="searchResults" class="search-results">
+    <div class="search-results-head">
+      <span id="resultCountText"></span>
+      <span style="font-size:0.8rem;">點擊姓名卡片立即在平面圖定位</span>
+    </div>
+    <div id="resultChips" class="result-chips"></div>
+  </div>
+</div>
+
+<main>
+  <!-- View 1: Interactive Floorplan -->
+  <section id="view-map" class="view active">
+    <div class="map-layout">
+      <div class="map-card">
+        <div class="map-legend">
+          <div class="legend-item"><span class="swatch orange"></span>餐檯／區域地標</div>
+          <div class="legend-item"><span class="swatch selected"></span>搜尋符合桌位</div>
+          <div class="legend-item"><span class="swatch spare"></span>尚有 1 個空位（A25、B52）</div>
+          <div class="legend-item" style="margin-left:auto;">💡 點擊任一桌子查看同桌名單</div>
+        </div>
+
+        <svg id="floorplan" viewBox="0 0 1180 760" xmlns="http://www.w3.org/2000/svg">
+          <!-- Landmarks / Food stations -->
+          <rect class="zone-rect" x="15" y="15" width="180" height="72" />
+          <text class="zone-text" x="105" y="51">VIVA</text>
+
+          <rect class="zone-rect" x="305" y="15" width="155" height="72" />
+          <text class="zone-text" x="382" y="51">美樂地</text>
+
+          <rect class="zone-rect" x="505" y="15" width="235" height="72" />
+          <text class="zone-text" x="622" y="51">Wonderland</text>
+
+          <rect class="zone-rect" x="10" y="96" width="28" height="250" />
+          <text class="zone-text" x="24" y="221" style="writing-mode: tb; glyph-orientation-vertical: 0; font-size:15px;">快意町</text>
+
+          <rect class="zone-rect" x="370" y="368" width="185" height="72" />
+          <text class="zone-text" x="462" y="404">Oasis</text>
+
+          <rect class="zone-rect" x="625" y="368" width="188" height="72" />
+          <text class="zone-text" x="719" y="388" style="font-size:15px;">Breeeeez</text>
+          <text class="zone-text" x="719" y="420" style="font-size:15px;">Ocean bar</text>
+
+          <rect class="zone-rect" x="1118" y="198" width="44" height="158" />
+          <text class="zone-text" x="1140" y="277" style="writing-mode: tb; font-size:16px;">脆粹</text>
+
+          <rect class="zone-rect" x="1062" y="368" width="100" height="48" />
+          <text class="zone-text" x="1112" y="392">香鑲</text>
+
+          <!-- Pillars & dividers -->
+          <rect class="zone-rect" x="1006" y="22" width="26" height="24" />
+          <rect class="zone-rect" x="1004" y="78" width="30" height="32" />
+          <text class="zone-text" x="1019" y="94" style="font-size:13px;">S</text>
+          <rect class="zone-rect" x="1004" y="118" width="30" height="32" />
+          <text class="zone-text" x="1019" y="134" style="font-size:13px;">S</text>
+
+          <!-- B6x top border bar -->
+          <path d="M 476 205 L 476 184 L 954 184 L 954 205" fill="none" stroke="#e8722a" stroke-width="6" />
+          <!-- Wash / B5x dividers -->
+          <rect class="zone-rect" x="480" y="294" width="15" height="38" />
+          <text class="zone-text" x="487.5" y="313" style="font-size:11px;">洗</text>
+          <rect class="zone-rect" x="950" y="286" width="8" height="58" />
+          <!-- B2x dividers -->
+          <rect class="zone-rect" x="840" y="432" width="14" height="72" />
+          <rect class="zone-rect" x="1056" y="432" width="14" height="72" />
+
+          <!-- Tables container injected by JS -->
+          <g id="tablesLayer"></g>
+        </svg>
+      </div>
+
+      <aside class="detail-card" id="detailCard">
+        <div class="detail-empty">
+          <div style="font-size:2rem;margin-bottom:8px;">🪑</div>
+          <div>請點擊左側平面圖上的任一桌位<br>或於上方搜尋姓名／部門</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- View 2: Grid by Table -->
+  <section id="view-grid" class="view">
+    <div id="tableGrid" class="table-grid"></div>
+  </section>
+
+  <!-- View 3: Full List -->
+  <section id="view-list" class="view">
+    <div class="list-card">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width:70px;">序號</th>
+            <th style="width:110px;">部門</th>
+            <th>English Name</th>
+            <th style="width:110px;">桌號</th>
+            <th style="width:120px;">備註</th>
+          </tr>
+        </thead>
+        <tbody id="listBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+const PEOPLE = [{"id": 1, "dept": "JI0000", "name": "Petter SH Chen", "table": "B15", "note": "", "group": "green"}, {"id": 2, "dept": "JIR800", "name": "Charles Pan", "table": "B15", "note": "", "group": "green"}, {"id": 3, "dept": "JIR700", "name": "Tim Fan", "table": "B15", "note": "", "group": "green"}, {"id": 4, "dept": "JIR900", "name": "Jay Lin", "table": "B15", "note": "", "group": "green"}, {"id": 5, "dept": "JIR730", "name": "Bean Lin", "table": "B16", "note": "", "group": "green"}, {"id": 6, "dept": "JIR730", "name": "Teresa SF Liu", "table": "B16", "note": "", "group": "green"}, {"id": 7, "dept": "JIR730", "name": "Stacy Chang", "table": "B16", "note": "", "group": "green"}, {"id": 8, "dept": "JIR730", "name": "CK Liu", "table": "B16", "note": "", "group": "green"}, {"id": 9, "dept": "JI0720", "name": "Sandy Chang", "table": "B17", "note": "", "group": "green"}, {"id": 10, "dept": "JI0720", "name": "Yolanda Cheng", "table": "B17", "note": "", "group": "green"}, {"id": 11, "dept": "JI0720", "name": "Cathy Chen", "table": "B17", "note": "", "group": "green"}, {"id": 12, "dept": "JI0720", "name": "Apple GW Guan", "table": "B17", "note": "", "group": "green"}, {"id": 13, "dept": "JIR610", "name": "Jack L Lin", "table": "B21", "note": "", "group": "green"}, {"id": 14, "dept": "JIR610", "name": "Hsinyi Chen", "table": "B21", "note": "", "group": "green"}, {"id": 15, "dept": "JIR610", "name": "Chinwei Chen", "table": "B21", "note": "", "group": "green"}, {"id": 16, "dept": "JI0710", "name": "Dana Chen", "table": "B21", "note": "", "group": "green"}, {"id": 17, "dept": "JI0720", "name": "Kelly Huang", "table": "B21", "note": "", "group": "green"}, {"id": 18, "dept": "JI0720", "name": "Sandy Chen", "table": "B21", "note": "", "group": "green"}, {"id": 19, "dept": "JIR820", "name": "Haokeng Wei", "table": "B22", "note": "", "group": "green"}, {"id": 20, "dept": "JIR820", "name": "Julio Liu", "table": "B22", "note": "", "group": "green"}, {"id": 21, "dept": "JIR820", "name": "James ZD Lee", "table": "B22", "note": "", "group": "green"}, {"id": 22, "dept": "JIR730", "name": "Tumy Hsu", "table": "B22", "note": "", "group": "green"}, {"id": 23, "dept": "JIR730", "name": "Roleana Wang", "table": "B22", "note": "", "group": "green"}, {"id": 24, "dept": "JIR730", "name": "Raymond Kuo", "table": "B22", "note": "", "group": "green"}, {"id": 25, "dept": "JIR800", "name": "Guangyi Hung", "table": "B23", "note": "", "group": "green"}, {"id": 26, "dept": "JIR810", "name": "Yuna Lin", "table": "B23", "note": "", "group": "green"}, {"id": 27, "dept": "JIR810", "name": "Tsunghan Yu", "table": "B23", "note": "", "group": "green"}, {"id": 28, "dept": "JIR810", "name": "Vincent CC Lin", "table": "B23", "note": "", "group": "green"}, {"id": 29, "dept": "JIR810", "name": "Ariel Jin", "table": "B23", "note": "", "group": "green"}, {"id": 30, "dept": "JIR820", "name": "Aken Liao", "table": "B23", "note": "", "group": "green"}, {"id": 31, "dept": "JIR030", "name": "Yungyu Chen", "table": "A50", "note": "", "group": "default"}, {"id": 32, "dept": "JIR030", "name": "Jacky Lee", "table": "A50", "note": "", "group": "default"}, {"id": 33, "dept": "JIR030", "name": "Aga Huang", "table": "A50", "note": "", "group": "default"}, {"id": 34, "dept": "JIR110", "name": "Daniel CH Huang", "table": "A50", "note": "", "group": "default"}, {"id": 35, "dept": "JIR110", "name": "Brian Chiu", "table": "A30", "note": "", "group": "default"}, {"id": 36, "dept": "JIR110", "name": "Tiffany Lu", "table": "A30", "note": "", "group": "default"}, {"id": 37, "dept": "JIR120", "name": "Kyo Chen", "table": "A30", "note": "", "group": "default"}, {"id": 38, "dept": "JIR120", "name": "Vincent Lee", "table": "A30", "note": "", "group": "default"}, {"id": 39, "dept": "JIR120", "name": "Yingzi Liu", "table": "A20", "note": "", "group": "default"}, {"id": 40, "dept": "JIR120", "name": "Amy Yang", "table": "A20", "note": "", "group": "default"}, {"id": 41, "dept": "JIR120", "name": "Garnet Lin", "table": "A20", "note": "", "group": "default"}, {"id": 42, "dept": "JIR120", "name": "Jim Lu", "table": "A20", "note": "", "group": "default"}, {"id": 43, "dept": "JIR130", "name": "Abel Yang", "table": "A10", "note": "", "group": "default"}, {"id": 44, "dept": "JIR130", "name": "Aaron Chen", "table": "A10", "note": "", "group": "default"}, {"id": 45, "dept": "JIR130", "name": "Zack YL Weng", "table": "A10", "note": "", "group": "default"}, {"id": 46, "dept": "JIR130", "name": "Rachel Liao", "table": "A10", "note": "", "group": "default"}, {"id": 47, "dept": "JIR110", "name": "Luke Lu", "table": "A01", "note": "自費", "group": "purple"}, {"id": 48, "dept": "JIR210", "name": "Roy Chiou", "table": "A01", "note": "", "group": "purple"}, {"id": 49, "dept": "JIR210", "name": "Chiashing Li", "table": "A01", "note": "", "group": "purple"}, {"id": 50, "dept": "JIR210", "name": "Frank FU Wang", "table": "A01", "note": "", "group": "purple"}, {"id": 51, "dept": "JIR210", "name": "Emily Huang", "table": "A01", "note": "", "group": "purple"}, {"id": 52, "dept": "JIR210", "name": "Eric Wang", "table": "A01", "note": "", "group": "purple"}, {"id": 53, "dept": "JIR220", "name": "Eddie Liang", "table": "A02", "note": "", "group": "blue"}, {"id": 54, "dept": "JIR220", "name": "George Huang", "table": "A02", "note": "", "group": "blue"}, {"id": 55, "dept": "JIR220", "name": "Jason HM Chang", "table": "A02", "note": "", "group": "blue"}, {"id": 56, "dept": "JIR220", "name": "Vicky Chou", "table": "A02", "note": "", "group": "blue"}, {"id": 57, "dept": "JIR900", "name": "Denis KY Teng", "table": "A02", "note": "", "group": "blue"}, {"id": 58, "dept": "JIR230", "name": "Sophie SS Chen", "table": "A02", "note": "自費", "group": "blue"}, {"id": 59, "dept": "JIR230", "name": "Ted Li", "table": "A22", "note": "", "group": "default"}, {"id": 60, "dept": "JIR230", "name": "Gavin Chen", "table": "A22", "note": "", "group": "default"}, {"id": 61, "dept": "JIR310", "name": "Allen YC Chen", "table": "B61", "note": "", "group": "default"}, {"id": 62, "dept": "JIR310", "name": "Barry MK Hsu", "table": "B61", "note": "", "group": "default"}, {"id": 63, "dept": "JIR310", "name": "Gary TM Chen", "table": "B61", "note": "", "group": "default"}, {"id": 64, "dept": "JIR310", "name": "Olivia Lo", "table": "B61", "note": "", "group": "default"}, {"id": 65, "dept": "JIR310", "name": "Wesley Huang", "table": "B61", "note": "", "group": "default"}, {"id": 66, "dept": "JIR320", "name": "Kelton Hsieh", "table": "B62", "note": "", "group": "default"}, {"id": 67, "dept": "JIR320", "name": "Hannah Chen", "table": "B62", "note": "", "group": "default"}, {"id": 68, "dept": "JIR320", "name": "Hung Chia Tseng", "table": "B62", "note": "", "group": "default"}, {"id": 69, "dept": "JIR320", "name": "Josh Wu", "table": "B62", "note": "", "group": "default"}, {"id": 70, "dept": "JIR320", "name": "Allen YL Cheng", "table": "B62", "note": "", "group": "default"}, {"id": 71, "dept": "JIR330", "name": "Frank Ku", "table": "B62", "note": "", "group": "default"}, {"id": 72, "dept": "JIR330", "name": "Lewis Liu", "table": "B63", "note": "", "group": "default"}, {"id": 73, "dept": "JIR330", "name": "Willy Lee", "table": "B63", "note": "", "group": "default"}, {"id": 74, "dept": "JIR330", "name": "Winnie CL Cheang", "table": "B63", "note": "", "group": "default"}, {"id": 75, "dept": "JIR350", "name": "Gary Xu", "table": "B63", "note": "自費", "group": "default"}, {"id": 76, "dept": "JIR350", "name": "John Lu", "table": "B65", "note": "", "group": "default"}, {"id": 77, "dept": "JIR350", "name": "Courtney Lee", "table": "B65", "note": "", "group": "default"}, {"id": 78, "dept": "JIR350", "name": "Chunhao Chang", "table": "B65", "note": "", "group": "default"}, {"id": 79, "dept": "JIR350", "name": "CH Wu", "table": "B65", "note": "", "group": "default"}, {"id": 80, "dept": "JIR631", "name": "Joyce Yao", "table": "B68", "note": "", "group": "default"}, {"id": 81, "dept": "JIR631", "name": "Carly Lin", "table": "B68", "note": "", "group": "default"}, {"id": 82, "dept": "JIR631", "name": "Abby Liao", "table": "B68", "note": "", "group": "default"}, {"id": 83, "dept": "JIR631", "name": "Zhengzuo Chen", "table": "B68", "note": "", "group": "default"}, {"id": 84, "dept": "JIR632", "name": "Yuntung Liu", "table": "B67", "note": "", "group": "default"}, {"id": 85, "dept": "JIR632", "name": "Vivian Chin", "table": "B67", "note": "", "group": "default"}, {"id": 86, "dept": "JIR632", "name": "Lucy Peng", "table": "B67", "note": "", "group": "default"}, {"id": 87, "dept": "JIR632", "name": "Anny Ko", "table": "B67", "note": "", "group": "default"}, {"id": 88, "dept": "JIR632", "name": "Andrea Lee", "table": "B67", "note": "", "group": "default"}, {"id": 89, "dept": "JIR632", "name": "Abegail Malabanan", "table": "B67", "note": "", "group": "default"}, {"id": 90, "dept": "JIR632", "name": "Jerry CW Hsu", "table": "B66", "note": "", "group": "default"}, {"id": 91, "dept": "JIR633", "name": "Alan MC Huang", "table": "B66", "note": "", "group": "default"}, {"id": 92, "dept": "JIR633", "name": "Alice Fang", "table": "B66", "note": "", "group": "default"}, {"id": 93, "dept": "JIR633", "name": "Tingwen Lin", "table": "B66", "note": "", "group": "default"}, {"id": 94, "dept": "JIR633", "name": "Tina Fan", "table": "B55", "note": "", "group": "default"}, {"id": 95, "dept": "JIR633", "name": "Yinhao Peng", "table": "B55", "note": "", "group": "default"}, {"id": 96, "dept": "JIR633", "name": "Yu Hui Yang", "table": "B55", "note": "", "group": "default"}, {"id": 97, "dept": "JIR635", "name": "Renee Huang", "table": "B55", "note": "", "group": "default"}, {"id": 98, "dept": "JIR635", "name": "Anita Ma", "table": "B56", "note": "", "group": "default"}, {"id": 99, "dept": "JIR635", "name": "Doris Dai", "table": "B56", "note": "", "group": "default"}, {"id": 100, "dept": "JIR635", "name": "Eva Ku", "table": "B56", "note": "", "group": "default"}, {"id": 101, "dept": "JIR640", "name": "Yuzu Lin", "table": "B56", "note": "", "group": "default"}, {"id": 102, "dept": "JIR650", "name": "Yann Peng", "table": "B57", "note": "", "group": "default"}, {"id": 103, "dept": "JIR650", "name": "Kenny Lin", "table": "B57", "note": "", "group": "default"}, {"id": 104, "dept": "JIR650", "name": "Amy Peng", "table": "B57", "note": "", "group": "default"}, {"id": 105, "dept": "JIR650", "name": "Jeff Hung", "table": "B57", "note": "", "group": "default"}, {"id": 106, "dept": "JIR650", "name": "Joey Yang", "table": "B58", "note": "", "group": "default"}, {"id": 107, "dept": "JI0620", "name": "Noah Hsieh", "table": "B58", "note": "", "group": "default"}, {"id": 108, "dept": "JI0620", "name": "Vincent WW Chen", "table": "B58", "note": "", "group": "default"}, {"id": 109, "dept": "JI0620", "name": "Ashley Sun", "table": "B58", "note": "", "group": "default"}, {"id": 110, "dept": "JI0620", "name": "Jamie Shen", "table": "B59", "note": "", "group": "default"}, {"id": 111, "dept": "JI0620", "name": "Jeroen Li", "table": "B59", "note": "", "group": "default"}, {"id": 112, "dept": "JI0620", "name": "Jin Lin", "table": "B59", "note": "", "group": "default"}, {"id": 113, "dept": "JI0620", "name": "Hannah Du", "table": "B59", "note": "", "group": "default"}, {"id": 114, "dept": "JIR400", "name": "Martin Hu", "table": "B53", "note": "", "group": "new"}, {"id": 115, "dept": "JIR410", "name": "Norick Lee", "table": "A21", "note": "", "group": "new"}, {"id": 116, "dept": "JIR410", "name": "Stanley Chen", "table": "A21", "note": "", "group": "new"}, {"id": 117, "dept": "JIR410", "name": "Yuder Li", "table": "A21", "note": "", "group": "new"}, {"id": 118, "dept": "JIR410", "name": "Joe Tsao", "table": "A21", "note": "", "group": "new"}, {"id": 119, "dept": "JIR410", "name": "Kai Hong", "table": "A23", "note": "", "group": "new"}, {"id": 120, "dept": "JIR410", "name": "Julie Kuo", "table": "A23", "note": "", "group": "new"}, {"id": 121, "dept": "JIR410", "name": "James Liu", "table": "A23", "note": "", "group": "new"}, {"id": 122, "dept": "JIR410", "name": "Jay Huang", "table": "A23", "note": "", "group": "new"}, {"id": 123, "dept": "JIR420", "name": "Tommy CS Chen", "table": "A03", "note": "", "group": "new"}, {"id": 124, "dept": "JIR420", "name": "Franklin Lin", "table": "A03", "note": "", "group": "new"}, {"id": 125, "dept": "JIR420", "name": "Georgie Chen", "table": "A03", "note": "", "group": "new"}, {"id": 126, "dept": "JIR420", "name": "Craig Wu", "table": "A03", "note": "", "group": "new"}, {"id": 127, "dept": "JIR420", "name": "Yihung Chen", "table": "A03", "note": "", "group": "new"}, {"id": 128, "dept": "JIR420", "name": "Zack Lin", "table": "A03", "note": "", "group": "new"}, {"id": 129, "dept": "JIR420", "name": "Richard Lin", "table": "A25", "note": "", "group": "new"}, {"id": 130, "dept": "JIR420", "name": "Max Chin", "table": "A25", "note": "", "group": "new"}, {"id": 131, "dept": "JIR420", "name": "Phoebe Lee", "table": "A25", "note": "", "group": "new"}, {"id": 132, "dept": "JIR430", "name": "Ken CH Chuang", "table": "B53", "note": "", "group": "new"}, {"id": 133, "dept": "JIR430", "name": "Sean Wu", "table": "B53", "note": "", "group": "new"}, {"id": 134, "dept": "JIR430", "name": "David Hsu", "table": "B53", "note": "", "group": "new"}, {"id": 135, "dept": "JIR510", "name": "Stone Lin", "table": "B52", "note": "", "group": "new"}, {"id": 136, "dept": "JIR510", "name": "Elaine Chiu", "table": "B52", "note": "", "group": "new"}, {"id": 137, "dept": "JIR510", "name": "Huichung Cheng", "table": "B52", "note": "", "group": "new"}, {"id": 138, "dept": "JIR520", "name": "Claire Lin", "table": "A26", "note": "", "group": "new"}, {"id": 139, "dept": "JIR520", "name": "JY Guo", "table": "A26", "note": "", "group": "new"}, {"id": 140, "dept": "JIR520", "name": "Zoe Cheng", "table": "A26", "note": "", "group": "new"}, {"id": 141, "dept": "JIR520", "name": "Peiching Huang", "table": "A26", "note": "", "group": "new"}, {"id": 142, "dept": "JIR530", "name": "MT Wang", "table": "A05", "note": "", "group": "new"}, {"id": 143, "dept": "JIR530", "name": "Jason Liu", "table": "A05", "note": "", "group": "new"}, {"id": 144, "dept": "JIR530", "name": "Hoching Lin", "table": "A05", "note": "", "group": "new"}, {"id": 145, "dept": "JIR530", "name": "Ian Hsu", "table": "A05", "note": "", "group": "new"}, {"id": 146, "dept": "JIR530", "name": "Angel Pelawi", "table": "A05", "note": "", "group": "new"}, {"id": 147, "dept": "JIR530", "name": "Alan KF Lin", "table": "A05", "note": "", "group": "new"}, {"id": 148, "dept": "JIR020", "name": "Devika Verma", "table": "B51", "note": "", "group": "new"}, {"id": 149, "dept": "JIR020", "name": "Devina Evanty Andriani", "table": "B51", "note": "", "group": "new"}, {"id": 150, "dept": "JIR020", "name": "Shuoyuan Liu", "table": "B51", "note": "", "group": "new"}, {"id": 151, "dept": "JIR020", "name": "Carole Yu", "table": "B51", "note": "主辦人", "group": "new"}];
+const TABLE_CAP = {"A21": 4, "A22": 2, "A23": 4, "A25": 4, "A26": 4, "A01": 6, "A02": 6, "A03": 6, "A05": 6, "A30": 4, "A50": 4, "A10": 4, "A20": 4, "B68": 4, "B67": 6, "B66": 4, "B65": 4, "B63": 4, "B62": 6, "B61": 5, "B59": 4, "B58": 4, "B57": 4, "B56": 4, "B55": 4, "B53": 4, "B52": 4, "B51": 4, "B21": 6, "B22": 6, "B23": 6, "B17": 4, "B16": 4, "B15": 4};
+
+// Visual coordinates matching the original restaurant floorplan
+const TABLE_LAYOUT = [
+  // Top right A2x
+  { id: "A21", type: "rect", x: 868, y: 10, w: 46, h: 52 },
+  { id: "A22", type: "rect", x: 918, y: 10, w: 36, h: 52 },
+  { id: "A23", type: "rect", x: 958, y: 10, w: 44, h: 52 },
+  { id: "A25", type: "rect", x: 1040, y: 10, w: 48, h: 52 },
+  { id: "A26", type: "rect", x: 1094, y: 10, w: 48, h: 52 },
+  // Top right A0x
+  { id: "A01", type: "rect", x: 882, y: 76, w: 50, h: 74 },
+  { id: "A02", type: "rect", x: 942, y: 76, w: 50, h: 74 },
+  { id: "A03", type: "rect", x: 1040, y: 76, w: 50, h: 74 },
+  { id: "A05", type: "rect", x: 1098, y: 76, w: 50, h: 74 },
+  // Right circles A30/A50/A10/A20
+  { id: "A30", type: "circle", cx: 1022, cy: 254, r: 29 },
+  { id: "A50", type: "circle", cx: 1082, cy: 254, r: 29 },
+  { id: "A10", type: "circle", cx: 1022, cy: 316, r: 29 },
+  { id: "A20", type: "circle", cx: 1082, cy: 316, r: 29 },
+  // Middle top row B68-B61
+  { id: "B68", type: "circle", cx: 512, cy: 222, r: 28 },
+  { id: "B67", type: "rect", x: 546, y: 200, w: 80, h: 42 },
+  { id: "B66", type: "circle", cx: 660, cy: 222, r: 28 },
+  { id: "B65", type: "circle", cx: 718, cy: 222, r: 28 },
+  { id: "B63", type: "circle", cx: 776, cy: 222, r: 28 },
+  { id: "B62", type: "rect", x: 810, y: 200, w: 78, h: 42 },
+  { id: "B61", type: "circle", cx: 920, cy: 222, r: 28 },
+  // Middle bottom row B59-B51
+  { id: "B59", type: "rect", x: 502, y: 286, w: 46, h: 58 },
+  { id: "B58", type: "rect", x: 558, y: 286, w: 46, h: 58 },
+  { id: "B57", type: "rect", x: 616, y: 286, w: 46, h: 58 },
+  { id: "B56", type: "rect", x: 672, y: 286, w: 46, h: 58 },
+  { id: "B55", type: "rect", x: 730, y: 286, w: 46, h: 58 },
+  { id: "B53", type: "rect", x: 786, y: 286, w: 46, h: 58 },
+  { id: "B52", type: "rect", x: 842, y: 286, w: 46, h: 58 },
+  { id: "B51", type: "rect", x: 896, y: 286, w: 46, h: 58 },
+  // Bottom right B21-B23
+  { id: "B21", type: "rect", x: 864, y: 418, w: 54, h: 98 },
+  { id: "B22", type: "rect", x: 928, y: 418, w: 54, h: 98 },
+  { id: "B23", type: "rect", x: 992, y: 418, w: 54, h: 98 },
+  // Bottom B17-B15
+  { id: "B17", type: "circle", cx: 888, cy: 556, r: 28 },
+  { id: "B16", type: "circle", cx: 888, cy: 622, r: 28 },
+  { id: "B15", type: "rect", x: 860, y: 668, w: 56, h: 46 },
+];
+
+// Group people by table
+const BY_TABLE = {};
+for (const t of Object.keys(TABLE_CAP)) BY_TABLE[t] = [];
+for (const p of PEOPLE) BY_TABLE[p.table].push(p);
+
+// Populate department filter
+const depts = [...new Set(PEOPLE.map(p => p.dept))].sort();
+const deptSelect = document.getElementById("deptSelect");
+for (const d of depts) {
+  const count = PEOPLE.filter(p => p.dept === d).length;
+  const opt = document.createElement("option");
+  opt.value = d;
+  opt.textContent = `${d}（${count}人）`;
+  deptSelect.appendChild(opt);
+}
+
+// State
+let activeTable = null;
+let activePersonId = null;
+let currentQuery = "";
+let currentDept = "";
+
+// Render SVG tables
+const SVG_NS = "http://www.w3.org/2000/svg";
+const tablesLayer = document.getElementById("tablesLayer");
+const tableEls = {};
+
+for (const cfg of TABLE_LAYOUT) {
+  const members = BY_TABLE[cfg.id] || [];
+  const cap = TABLE_CAP[cfg.id];
+  const g = document.createElementNS(SVG_NS, "g");
+  g.classList.add("tbl-group");
+  g.dataset.table = cfg.id;
+
+  const grp = members[0]?.group || "default";
+  if (grp === "green") g.classList.add("grp-green");
+  if (grp === "purple") g.classList.add("grp-purple");
+  if (grp === "blue") g.classList.add("grp-blue");
+  if (members.length < cap) g.classList.add("has-spare");
+
+  let cx, cy;
+  if (cfg.type === "circle") {
+    const c = document.createElementNS(SVG_NS, "circle");
+    c.setAttribute("class", "tbl-shape");
+    c.setAttribute("cx", cfg.cx);
+    c.setAttribute("cy", cfg.cy);
+    c.setAttribute("r", cfg.r);
+    g.appendChild(c);
+    cx = cfg.cx; cy = cfg.cy;
+  } else {
+    const r = document.createElementNS(SVG_NS, "rect");
+    r.setAttribute("class", "tbl-shape");
+    r.setAttribute("x", cfg.x);
+    r.setAttribute("y", cfg.y);
+    r.setAttribute("width", cfg.w);
+    r.setAttribute("height", cfg.h);
+    r.setAttribute("rx", 5);
+    g.appendChild(r);
+    cx = cfg.x + cfg.w / 2;
+    cy = cfg.y + cfg.h / 2;
+  }
+
+  const tId = document.createElementNS(SVG_NS, "text");
+  tId.setAttribute("class", "tbl-id");
+  tId.setAttribute("x", cx);
+  tId.setAttribute("y", cy - 8);
+  tId.textContent = cfg.id;
+  g.appendChild(tId);
+
+  const tSub = document.createElementNS(SVG_NS, "text");
+  tSub.setAttribute("class", "tbl-sub");
+  tSub.setAttribute("x", cx);
+  tSub.setAttribute("y", cy + 8);
+  tSub.textContent = `${members.length}/${cap}`;
+  g.appendChild(tSub);
+
+  // Show primary dept on wider tables
+  const uniqDepts = [...new Set(members.map(m => m.dept))];
+  if (uniqDepts.length === 1 && (cfg.w >= 48 || cfg.r >= 28)) {
+    const tDept = document.createElementNS(SVG_NS, "text");
+    tDept.setAttribute("class", "tbl-dept");
+    tDept.setAttribute("x", cx);
+    tDept.setAttribute("y", cy + 21);
+    tDept.textContent = uniqDepts[0];
+    g.appendChild(tDept);
+  }
+
+  g.addEventListener("click", () => selectTable(cfg.id, null));
+  tablesLayer.appendChild(g);
+  tableEls[cfg.id] = g;
+}
+
+function selectTable(tableId, personId = null, pulse = false) {
+  activeTable = tableId;
+  activePersonId = personId;
+  for (const [id, el] of Object.entries(tableEls)) {
+    el.classList.toggle("active", id === tableId);
+    el.classList.remove("pulse");
+  }
+  if (pulse && tableEls[tableId]) {
+    void tableEls[tableId].offsetWidth;
+    tableEls[tableId].classList.add("pulse");
+  }
+  renderDetail(tableId);
+}
+
+function renderDetail(tableId) {
+  const card = document.getElementById("detailCard");
+  if (!tableId) {
+    card.innerHTML = `<div class="detail-empty"><div style="font-size:2rem;margin-bottom:8px;">🪑</div><div>請點擊左側平面圖上的任一桌位<br>或於上方搜尋姓名／部門</div></div>`;
+    return;
+  }
+  const members = BY_TABLE[tableId] || [];
+  const cap = TABLE_CAP[tableId];
+  const spare = cap - members.length;
+  const q = currentQuery.trim().toLowerCase();
+
+  const itemsHtml = members.map(m => {
+    const isHit = (activePersonId && m.id === activePersonId) ||
+                  (q && (m.name.toLowerCase().includes(q) || m.dept.toLowerCase().includes(q))) ||
+                  (currentDept && m.dept === currentDept);
+    const noteBadge = m.note === "自費"
+      ? `<span class="badge badge-self">自費</span>`
+      : m.note === "主辦人"
+      ? `<span class="badge badge-host">主辦人</span>`
+      : "";
+    return `
+      <li class="member-item ${isHit ? "hit" : ""}">
+        <div>
+          <div class="member-name">${m.name}</div>
+          <div class="member-meta">
+            <span>#${m.id}</span>
+            <span class="badge badge-dept">${m.dept}</span>
+            ${noteBadge}
+          </div>
+        </div>
+      </li>`;
+  }).join("");
+
+  const spareHtml = spare > 0
+    ? `<div style="margin-top:10px;font-size:0.84rem;color:#059669;font-weight:600;">✨ 本桌尚有 ${spare} 個預備空位</div>`
+    : "";
+
+  card.innerHTML = `
+    <div class="detail-header">
+      <h2 class="detail-title">桌號 ${tableId}</h2>
+      <span class="detail-cap">${members.length} / ${cap} 人</span>
+    </div>
+    <ul class="member-list">${itemsHtml}</ul>
+    ${spareHtml}
+  `;
+}
+
+function getFilteredPeople() {
+  const q = currentQuery.trim().toLowerCase();
+  return PEOPLE.filter(p => {
+    if (currentDept && p.dept !== currentDept) return false;
+    if (!q) return true;
+    return p.name.toLowerCase().includes(q) ||
+           p.dept.toLowerCase().includes(q) ||
+           p.table.toLowerCase().includes(q) ||
+           String(p.id) === q;
+  });
+}
+
+function updateAll() {
+  const filtered = getFilteredPeople();
+  const isFiltering = Boolean(currentQuery.trim() || currentDept);
+  const matchedTables = new Set(filtered.map(p => p.table));
+
+  // Update SVG highlights
+  for (const [id, el] of Object.entries(tableEls)) {
+    el.classList.toggle("matched", isFiltering && matchedTables.has(id));
+    el.classList.toggle("dimmed", isFiltering && !matchedTables.has(id));
+  }
+
+  // Update Search Result Bar
+  const resBox = document.getElementById("searchResults");
+  const resChips = document.getElementById("resultChips");
+  const resCount = document.getElementById("resultCountText");
+  if (isFiltering) {
+    resBox.classList.add("show");
+    resCount.textContent = `找到 ${filtered.length} 位同仁（分佈於 ${matchedTables.size} 張桌子）`;
+    if (filtered.length === 0) {
+      resChips.innerHTML = `<span style="color:#94a3b8;font-size:0.9rem;">查無符合資料，請試試其他關鍵字</span>`;
+    } else {
+      resChips.innerHTML = filtered.map(p => `
+        <div class="result-chip ${activePersonId === p.id ? "active" : ""}" onclick="jumpToPerson(${p.id}, '${p.table}')">
+          <span class="chip-table">${p.table}</span>
+          <strong>${p.name}</strong>
+          <span class="chip-dept">${p.dept}</span>
+          ${p.note ? `<span class="badge ${p.note==='主辦人'?'badge-host':'badge-self'}">${p.note}</span>` : ""}
+        </div>
+      `).join("");
+    }
+    if (filtered.length === 1) {
+      selectTable(filtered[0].table, filtered[0].id, true);
+    } else if (activeTable && !matchedTables.has(activeTable)) {
+      selectTable(filtered[0]?.table || null, null);
+    } else if (activeTable) {
+      renderDetail(activeTable);
+    }
+  } else {
+    resBox.classList.remove("show");
+    if (activeTable) renderDetail(activeTable);
+  }
+
+  renderGrid(matchedTables, isFiltering);
+  renderList(filtered);
+}
+
+window.jumpToPerson = function(personId, tableId) {
+  switchView("map");
+  selectTable(tableId, personId, true);
+  document.getElementById("floorplan").scrollIntoView({ behavior: "smooth", block: "nearest" });
+};
+
+window.jumpToTable = function(tableId) {
+  switchView("map");
+  selectTable(tableId, null, true);
+  document.getElementById("floorplan").scrollIntoView({ behavior: "smooth", block: "nearest" });
+};
+
+function renderGrid(matchedTables, isFiltering) {
+  const grid = document.getElementById("tableGrid");
+  const order = [
+    "B15","B16","B17","B21","B22","B23",
+    "A01","A02","A03","A05","A21","A22","A23","A25","A26",
+    "A10","A20","A30","A50",
+    "B51","B52","B53","B55","B56","B57","B58","B59",
+    "B61","B62","B63","B65","B66","B67","B68"
+  ];
+  const list = isFiltering ? order.filter(t => matchedTables.has(t)) : order;
+  const q = currentQuery.trim().toLowerCase();
+
+  grid.innerHTML = list.map(t => {
+    const members = BY_TABLE[t] || [];
+    const cap = TABLE_CAP[t];
+    const items = members.map(m => {
+      const hit = (q && (m.name.toLowerCase().includes(q) || m.dept.toLowerCase().includes(q))) || (currentDept && m.dept === currentDept);
+      return `<div style="display:flex;justify-content:space-between;padding:4px 6px;border-radius:6px;${hit?'background:#fef3c7;font-weight:700;':''}">
+        <span>${m.name}</span>
+        <span style="color:#64748b;font-size:0.82rem;">${m.dept}</span>
+      </div>`;
+    }).join("");
+    return `
+      <div class="t-card" onclick="jumpToTable('${t}')">
+        <div class="t-card-head">
+          <span class="t-card-id">${t}</span>
+          <span class="t-card-cap">${members.length} / ${cap} 人</span>
+        </div>
+        <div>${items}</div>
+      </div>`;
+  }).join("");
+}
+
+function renderList(filtered) {
+  const tbody = document.getElementById("listBody");
+  tbody.innerHTML = filtered.map(p => `
+    <tr>
+      <td>${p.id}</td>
+      <td>${p.dept}</td>
+      <td><strong>${p.name}</strong></td>
+      <td><a class="table-link" onclick="jumpToPerson(${p.id}, '${p.table}')">${p.table}</a></td>
+      <td>${p.note ? `<span class="badge ${p.note==='主辦人'?'badge-host':'badge-self'}">${p.note}</span>` : ""}</td>
+    </tr>
+  `).join("");
+}
+
+// Events
+const searchInput = document.getElementById("searchInput");
+const clearBtn = document.getElementById("clearBtn");
+
+searchInput.addEventListener("input", () => {
+  currentQuery = searchInput.value;
+  clearBtn.classList.toggle("show", currentQuery.length > 0);
+  updateAll();
+});
+
+clearBtn.addEventListener("click", () => {
+  searchInput.value = "";
+  currentQuery = "";
+  clearBtn.classList.remove("show");
+  updateAll();
+  searchInput.focus();
+});
+
+deptSelect.addEventListener("change", () => {
+  currentDept = deptSelect.value;
+  updateAll();
+});
+
+function switchView(viewName) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.view === viewName));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `view-${viewName}`));
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => switchView(btn.dataset.view));
+});
+
+// Initial render
+updateAll();
+selectTable("B15");
+</script>
+</body>
+</html>
