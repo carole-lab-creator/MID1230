@@ -31,47 +31,27 @@
     box-shadow: 0 4px 16px rgba(22, 58, 92, 0.18);
   }
   .header-inner {
-    max-width: 1400px;
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
+    max-width: 1400px; margin: 0 auto; display: flex; flex-wrap: wrap;
+    align-items: center; justify-content: space-between; gap: 14px;
   }
   .title-block h1 { margin: 0; font-size: 1.45rem; letter-spacing: 0.02em; font-weight: 700; }
   .title-block p { margin: 4px 0 0; font-size: 0.88rem; color: rgba(255,255,255,0.82); }
   .stats { display: flex; gap: 10px; flex-wrap: wrap; }
   .stat-pill {
-    background: rgba(255,255,255,0.14);
-    border: 1px solid rgba(255,255,255,0.22);
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 0.85rem;
+    background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22);
+    padding: 6px 14px; border-radius: 999px; font-size: 0.85rem;
   }
   .stat-pill strong { font-size: 1rem; margin-right: 3px; }
 
   .controls-wrap { max-width: 1400px; margin: 16px auto 0; padding: 0 20px; }
   .controls {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 14px 16px;
-    box-shadow: var(--shadow);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    align-items: center;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px 16px; box-shadow: var(--shadow); display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
   }
   .search-box { flex: 1 1 280px; position: relative; }
   .search-box input {
-    width: 100%;
-    padding: 11px 38px 11px 40px;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 10px;
-    font-size: 0.96rem;
-    outline: none;
-    transition: border-color .18s, box-shadow .18s;
+    width: 100%; padding: 11px 38px 11px 40px; border: 1.5px solid #cbd5e1;
+    border-radius: 10px; font-size: 0.96rem; outline: none; transition: border-color .18s, box-shadow .18s;
   }
   .search-box input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(31,78,120,0.14); }
   .search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
@@ -105,6 +85,7 @@
   }
   .result-chip:hover, .result-chip.active { border-color: var(--brand); background: var(--brand-soft); transform: translateY(-1px); }
   .chip-table { background: var(--brand); color: #fff; font-weight: 700; padding: 2px 8px; border-radius: 6px; font-size: 0.82rem; }
+  .chip-table.tbd { background: #64748b; }
   .chip-dept { color: var(--muted); font-size: 0.8rem; }
 
   main { max-width: 1400px; margin: 16px auto 40px; padding: 0 20px; }
@@ -161,16 +142,13 @@
     display: flex; align-items: center; justify-content: space-between;
     padding: 9px 12px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0; gap: 8px;
   }
-  .member-item.absent { opacity: 0.6; background: #f1f5f9; }
-  .member-item.absent .member-name { text-decoration: line-through; color: #64748b; }
-  .member-item.hit { background: #fef3c7; border-color: #f59e0b; font-weight: 700; opacity: 1; }
+  .member-item.hit { background: #fef3c7; border-color: #f59e0b; font-weight: 700; }
   .member-name { font-size: 0.95rem; font-weight: 600; }
   .member-meta { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--muted); flex-wrap: wrap; }
   .badge { padding: 2px 7px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; }
   .badge-self { background: #fef08a; color: #854d0e; }
   .badge-host { background: #dcfce7; color: #166534; }
   .badge-veg { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
-  .badge-absent { background: #e2e8f0; color: #475569; }
   .badge-dept { background: #e2e8f0; color: #334155; }
 
   .table-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
@@ -187,8 +165,6 @@
   table.data-table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
   table.data-table th { background: var(--brand); color: #fff; padding: 11px 14px; text-align: left; font-weight: 600; position: sticky; top: 0; }
   table.data-table td { padding: 9px 14px; border-bottom: 1px solid #eef2f6; }
-  table.data-table tr.row-absent td { color: #94a3b8; background: #fafafa; }
-  table.data-table tr.row-absent strong { text-decoration: line-through; }
   table.data-table tr:hover td { background: #f8fafc; }
   .table-link { display: inline-block; background: var(--brand-soft); color: var(--brand); font-weight: 700; padding: 2px 9px; border-radius: 6px; cursor: pointer; text-decoration: none; }
   .table-link:hover { background: var(--brand); color: #fff; }
@@ -243,8 +219,8 @@
         <div class="map-legend">
           <div class="legend-item"><span class="swatch orange"></span>餐檯／區域地標</div>
           <div class="legend-item"><span class="swatch selected"></span>搜尋符合桌位</div>
-          <div class="legend-item"><span class="swatch spare"></span>尚有空位（A05、A22、A25、A26）</div>
-          <div class="legend-item" style="margin-left:auto;">💡 桌位人數為「實際出席／容量」</div>
+          <div class="legend-item"><span class="swatch spare"></span>尚有空位（A22、A25、B51、B61、B65）</div>
+          <div class="legend-item" style="margin-left:auto;">💡 點擊任一桌子查看同桌名單</div>
         </div>
 
         <svg id="floorplan" viewBox="0 0 1180 760" xmlns="http://www.w3.org/2000/svg">
@@ -315,7 +291,7 @@
 </main>
 
 <script>
-const PEOPLE = [{"id": 1, "dept": "JI0000", "name": "Petter SH Chen", "table": "B15", "note": "", "group": "green"}, {"id": 2, "dept": "JIR800", "name": "Charles Pan", "table": "B15", "note": "", "group": "green"}, {"id": 3, "dept": "JIR700", "name": "Tim Fan", "table": "B15", "note": "", "group": "green"}, {"id": 4, "dept": "JIR900", "name": "Jay Lin", "table": "B15", "note": "", "group": "green"}, {"id": 5, "dept": "JIR730", "name": "Bean Lin", "table": "B16", "note": "", "group": "green"}, {"id": 6, "dept": "JIR730", "name": "Teresa SF Liu", "table": "B16", "note": "", "group": "green"}, {"id": 7, "dept": "JIR730", "name": "Stacy Chang", "table": "B16", "note": "", "group": "green"}, {"id": 8, "dept": "JIR730", "name": "CK Liu", "table": "B16", "note": "", "group": "green"}, {"id": 9, "dept": "JI0720", "name": "Sandy Chang", "table": "B17", "note": "", "group": "green"}, {"id": 10, "dept": "JI0720", "name": "Yolanda Cheng", "table": "B17", "note": "", "group": "green"}, {"id": 11, "dept": "JI0720", "name": "Cathy Chen", "table": "B17", "note": "", "group": "green"}, {"id": 12, "dept": "JI0720", "name": "Apple GW Guan", "table": "B17", "note": "", "group": "green"}, {"id": 13, "dept": "JIR610", "name": "Jack L Lin", "table": "B21", "note": "", "group": "green"}, {"id": 14, "dept": "JIR610", "name": "Hsinyi Chen", "table": "B21", "note": "", "group": "green"}, {"id": 15, "dept": "JIR610", "name": "Chinwei Chen", "table": "B21", "note": "", "group": "green"}, {"id": 16, "dept": "JI0710", "name": "Dana Chen", "table": "B21", "note": "", "group": "green"}, {"id": 17, "dept": "JI0720", "name": "Kelly Huang", "table": "B21", "note": "", "group": "green"}, {"id": 18, "dept": "JI0720", "name": "Sandy Chen", "table": "B21", "note": "", "group": "green"}, {"id": 19, "dept": "JIR820", "name": "Haokeng Wei", "table": "B22", "note": "", "group": "green"}, {"id": 20, "dept": "JIR820", "name": "Julio Liu", "table": "B22", "note": "", "group": "green"}, {"id": 21, "dept": "JIR820", "name": "James ZD Lee", "table": "B22", "note": "", "group": "green"}, {"id": 22, "dept": "JIR730", "name": "Tumy Hsu", "table": "B22", "note": "", "group": "green"}, {"id": 23, "dept": "JIR730", "name": "Roleana Wang", "table": "B22", "note": "", "group": "green"}, {"id": 24, "dept": "JIR730", "name": "Raymond Kuo", "table": "B22", "note": "", "group": "green"}, {"id": 25, "dept": "JIR800", "name": "Guangyi Hung", "table": "B23", "note": "", "group": "green"}, {"id": 26, "dept": "JIR810", "name": "Yuna Lin", "table": "B23", "note": "", "group": "green"}, {"id": 27, "dept": "JIR810", "name": "Tsunghan Yu", "table": "B23", "note": "", "group": "green"}, {"id": 28, "dept": "JIR810", "name": "Vincent CC Lin", "table": "B23", "note": "", "group": "green"}, {"id": 29, "dept": "JIR810", "name": "Ariel Jin", "table": "B23", "note": "", "group": "green"}, {"id": 30, "dept": "JIR820", "name": "Aken Liao", "table": "B23", "note": "", "group": "green"}, {"id": 31, "dept": "JIR030", "name": "Yungyu Chen", "table": "A50", "note": "", "group": "default"}, {"id": 32, "dept": "JIR030", "name": "Jacky Lee", "table": "A50", "note": "", "group": "default"}, {"id": 33, "dept": "JIR030", "name": "Aga Huang", "table": "A50", "note": "", "group": "default"}, {"id": 34, "dept": "JIR110", "name": "Daniel CH Huang", "table": "A30", "note": "", "group": "default"}, {"id": 35, "dept": "JIR110", "name": "Brian Chiu", "table": "A02", "note": "", "group": "blue"}, {"id": 36, "dept": "JIR110", "name": "Tiffany Lu", "table": "A30", "note": "", "group": "default"}, {"id": 37, "dept": "JIR120", "name": "Kyo Chen", "table": "A30", "note": "", "group": "default"}, {"id": 38, "dept": "JIR120", "name": "Vincent Lee", "table": "A30", "note": "", "group": "default"}, {"id": 39, "dept": "JIR120", "name": "Yingzi Liu", "table": "A20", "note": "", "group": "default"}, {"id": 40, "dept": "JIR120", "name": "Amy Yang", "table": "A20", "note": "", "group": "default"}, {"id": 41, "dept": "JIR120", "name": "Garnet Lin", "table": "A20", "note": "", "group": "default"}, {"id": 42, "dept": "JIR120", "name": "Jim Lu", "table": "A20", "note": "", "group": "default"}, {"id": 43, "dept": "JIR130", "name": "Abel Yang", "table": "A10", "note": "", "group": "default"}, {"id": 44, "dept": "JIR130", "name": "Aaron Chen", "table": "A10", "note": "", "group": "default"}, {"id": 45, "dept": "JIR130", "name": "Zack YL Weng", "table": "A10", "note": "", "group": "default"}, {"id": 46, "dept": "JIR130", "name": "Rachel Liao", "table": "A10", "note": "", "group": "default"}, {"id": 47, "dept": "JIR110", "name": "Luke Lu", "table": "A01", "note": "自費", "group": "purple"}, {"id": 48, "dept": "JIR210", "name": "Roy Chiou", "table": "A01", "note": "", "group": "purple"}, {"id": 49, "dept": "JIR210", "name": "Chiashing Li", "table": "A01", "note": "", "group": "purple"}, {"id": 50, "dept": "JIR210", "name": "Frank FU Wang", "table": "A01", "note": "", "group": "purple"}, {"id": 51, "dept": "JIR210", "name": "Emily Huang", "table": "A01", "note": "", "group": "purple"}, {"id": 52, "dept": "JIR210", "name": "Eric Wang", "table": "A01", "note": "", "group": "purple"}, {"id": 53, "dept": "JIR220", "name": "Eddie Liang", "table": "A02", "note": "", "group": "blue"}, {"id": 54, "dept": "JIR220", "name": "George Huang", "table": "A02", "note": "", "group": "blue"}, {"id": 55, "dept": "JIR220", "name": "Jason HM Chang", "table": "A02", "note": "", "group": "blue"}, {"id": 56, "dept": "JIR220", "name": "Vicky Chou", "table": "A02", "note": "", "group": "blue"}, {"id": 57, "dept": "JIR900", "name": "Denis KY Teng", "table": "A50", "note": "", "group": "default"}, {"id": 58, "dept": "JIR230", "name": "Sophie SS Chen", "table": "A02", "note": "自費", "group": "blue"}, {"id": 59, "dept": "JIR230", "name": "Ted Li", "table": "A22", "note": "", "group": "default"}, {"id": 60, "dept": "JIR310", "name": "Allen YC Chen", "table": "B61", "note": "", "group": "default"}, {"id": 61, "dept": "JIR310", "name": "Barry MK Hsu", "table": "B61", "note": "", "group": "default"}, {"id": 62, "dept": "JIR310", "name": "Gary TM Chen", "table": "B61", "note": "素食", "group": "default"}, {"id": 63, "dept": "JIR310", "name": "Olivia Lo", "table": "B61", "note": "", "group": "default"}, {"id": 64, "dept": "JIR310", "name": "Wesley Huang", "table": "B61", "note": "", "group": "default"}, {"id": 65, "dept": "JIR320", "name": "Kelton Hsieh", "table": "B62", "note": "", "group": "default"}, {"id": 66, "dept": "JIR320", "name": "Hannah Chen", "table": "B62", "note": "", "group": "default"}, {"id": 67, "dept": "JIR320", "name": "Arvin Liao", "table": "B62", "note": "", "group": "default"}, {"id": 68, "dept": "JIR320", "name": "Roy WJ Chen", "table": "B62", "note": "", "group": "default"}, {"id": 69, "dept": "JIR320", "name": "Allen YL Cheng", "table": "B62", "note": "", "group": "default"}, {"id": 70, "dept": "JIR330", "name": "Frank Ku", "table": "B62", "note": "", "group": "default"}, {"id": 71, "dept": "JIR330", "name": "Lewis Liu", "table": "B63", "note": "", "group": "default"}, {"id": 72, "dept": "JIR330", "name": "Willy Lee", "table": "B63", "note": "", "group": "default"}, {"id": 73, "dept": "JIR330", "name": "Winnie CL Cheang", "table": "B63", "note": "", "group": "default"}, {"id": 74, "dept": "JIR350", "name": "Gary Xu", "table": "B63", "note": "自費", "group": "default"}, {"id": 75, "dept": "JIR350", "name": "John Lu", "table": "B65", "note": "", "group": "default"}, {"id": 76, "dept": "JIR350", "name": "Courtney Lee", "table": "B65", "note": "", "group": "default"}, {"id": 77, "dept": "JIR350", "name": "Chunhao Chang", "table": "B65", "note": "", "group": "default"}, {"id": 78, "dept": "JIR350", "name": "CH Wu", "table": "B65", "note": "", "group": "default"}, {"id": 79, "dept": "JIR631", "name": "Joyce Yao", "table": "B68", "note": "", "group": "default"}, {"id": 80, "dept": "JIR631", "name": "Carly Lin", "table": "B68", "note": "", "group": "default"}, {"id": 81, "dept": "JIR631", "name": "Abby Liao", "table": "B68", "note": "", "group": "default"}, {"id": 82, "dept": "JIR631", "name": "Zhengzuo Chen", "table": "B68", "note": "", "group": "default"}, {"id": 83, "dept": "JIR632", "name": "Yuntung Liu", "table": "B67", "note": "", "group": "default"}, {"id": 84, "dept": "JIR632", "name": "Vivian Chin", "table": "B67", "note": "", "group": "default"}, {"id": 85, "dept": "JIR632", "name": "Lucy Peng", "table": "B67", "note": "", "group": "default"}, {"id": 86, "dept": "JIR632", "name": "Jerry CW Hsu", "table": "B67", "note": "", "group": "default"}, {"id": 87, "dept": "JIR632", "name": "Andrea Lee", "table": "B67", "note": "", "group": "default"}, {"id": 88, "dept": "JIR632", "name": "Abegail Malabanan", "table": "B67", "note": "", "group": "default"}, {"id": 89, "dept": "JIR632", "name": "Anny Ko", "table": "B66", "note": "", "group": "default"}, {"id": 90, "dept": "JIR633", "name": "Alan MC Huang", "table": "B66", "note": "", "group": "default"}, {"id": 91, "dept": "JIR633", "name": "Yu Hui Yang", "table": "B66", "note": "", "group": "default"}, {"id": 92, "dept": "JIR633", "name": "Tingwen Lin", "table": "B66", "note": "", "group": "default"}, {"id": 93, "dept": "JIR633", "name": "Tina Fan", "table": "B55", "note": "", "group": "default"}, {"id": 94, "dept": "JIR633", "name": "Yinhao Peng", "table": "B55", "note": "", "group": "default"}, {"id": 95, "dept": "JIR633", "name": "Alice Fang", "table": "B55", "note": "", "group": "default"}, {"id": 96, "dept": "JIR635", "name": "Renee Huang", "table": "B55", "note": "", "group": "default"}, {"id": 97, "dept": "JIR635", "name": "Anita Ma", "table": "B56", "note": "", "group": "default"}, {"id": 98, "dept": "JIR635", "name": "Doris Dai", "table": "B56", "note": "", "group": "default"}, {"id": 99, "dept": "JIR635", "name": "Eva Ku", "table": "B56", "note": "", "group": "default"}, {"id": 100, "dept": "JIR640", "name": "Yuzu Lin", "table": "B56", "note": "", "group": "default"}, {"id": 101, "dept": "JIR650", "name": "Yann Peng", "table": "B57", "note": "", "group": "default"}, {"id": 102, "dept": "JIR650", "name": "Kenny Lin", "table": "B57", "note": "", "group": "default"}, {"id": 103, "dept": "JIR650", "name": "Amy Peng", "table": "B57", "note": "", "group": "default"}, {"id": 104, "dept": "JIR650", "name": "Jeff Hung", "table": "B57", "note": "", "group": "default"}, {"id": 105, "dept": "JIR650", "name": "Joey Yang", "table": "B58", "note": "", "group": "default"}, {"id": 106, "dept": "JI0620", "name": "Noah Hsieh", "table": "B58", "note": "", "group": "default"}, {"id": 107, "dept": "JI0620", "name": "Vincent WW Chen", "table": "B58", "note": "", "group": "default"}, {"id": 108, "dept": "JI0620", "name": "Ashley Sun", "table": "B58", "note": "", "group": "default"}, {"id": 109, "dept": "JI0620", "name": "Jamie Shen", "table": "B59", "note": "", "group": "default"}, {"id": 110, "dept": "JI0620", "name": "Jeroen Li", "table": "B59", "note": "", "group": "default"}, {"id": 111, "dept": "JI0620", "name": "Jin Lin", "table": "B59", "note": "", "group": "default"}, {"id": 112, "dept": "JI0620", "name": "Hannah Du", "table": "B59", "note": "", "group": "default"}, {"id": 113, "dept": "JIR400", "name": "Martin Hu", "table": "B53", "note": "素食", "group": "default"}, {"id": 114, "dept": "JIR410", "name": "Norick Lee", "table": "A21", "note": "", "group": "default"}, {"id": 115, "dept": "JIR410", "name": "Stanley Chen", "table": "A21", "note": "", "group": "default"}, {"id": 116, "dept": "JIR410", "name": "Yuder Li", "table": "A21", "note": "", "group": "default"}, {"id": 117, "dept": "JIR410", "name": "Joe Tsao", "table": "A21", "note": "", "group": "default"}, {"id": 118, "dept": "JIR410", "name": "Kai Hong", "table": "A23", "note": "", "group": "default"}, {"id": 119, "dept": "JIR410", "name": "Julie Kuo", "table": "A23", "note": "", "group": "default"}, {"id": 120, "dept": "JIR410", "name": "James Liu", "table": "A23", "note": "", "group": "default"}, {"id": 121, "dept": "JIR410", "name": "Jay Huang", "table": "A23", "note": "", "group": "default"}, {"id": 122, "dept": "JIR420", "name": "Tommy CS Chen", "table": "A03", "note": "", "group": "default"}, {"id": 123, "dept": "JIR420", "name": "Franklin Lin", "table": "A03", "note": "", "group": "default"}, {"id": 124, "dept": "JIR420", "name": "Georgie Chen", "table": "A03", "note": "", "group": "default"}, {"id": 125, "dept": "JIR420", "name": "Craig Wu", "table": "A03", "note": "", "group": "default"}, {"id": 126, "dept": "JIR420", "name": "Yihung Chen", "table": "A03", "note": "", "group": "default"}, {"id": 127, "dept": "JIR420", "name": "Zack Lin", "table": "A03", "note": "", "group": "default"}, {"id": 128, "dept": "JIR420", "name": "Richard Lin", "table": "A25", "note": "", "group": "default"}, {"id": 129, "dept": "JIR420", "name": "Max Chin", "table": "A25", "note": "", "group": "default"}, {"id": 130, "dept": "JIR420", "name": "Phoebe Lee", "table": "A25", "note": "", "group": "default"}, {"id": 131, "dept": "JIR430", "name": "Ken CH Chuang", "table": "B53", "note": "", "group": "default"}, {"id": 132, "dept": "JIR430", "name": "Sean Wu", "table": "B53", "note": "", "group": "default"}, {"id": 133, "dept": "JIR430", "name": "David Hsu", "table": "B53", "note": "", "group": "default"}, {"id": 134, "dept": "JIR510", "name": "Stone Lin", "table": "B52", "note": "", "group": "default"}, {"id": 135, "dept": "JIR510", "name": "Elaine Chiu", "table": "B52", "note": "", "group": "default"}, {"id": 136, "dept": "JIR510", "name": "Huichung Cheng", "table": "B52", "note": "", "group": "default"}, {"id": 137, "dept": "JIR520", "name": "Claire Lin", "table": "A26", "note": "", "group": "default"}, {"id": 138, "dept": "JIR520", "name": "JY Guo", "table": "B52", "note": "", "group": "default"}, {"id": 139, "dept": "JIR520", "name": "Zoe Cheng", "table": "A26", "note": "", "group": "default"}, {"id": 140, "dept": "JIR520", "name": "Peiching Huang", "table": "A26", "note": "", "group": "default"}, {"id": 141, "dept": "JIR530", "name": "Jason Liu", "table": "A05", "note": "素食", "group": "default"}, {"id": 142, "dept": "JIR530", "name": "Hoching Lin", "table": "A05", "note": "", "group": "default"}, {"id": 143, "dept": "JIR530", "name": "Alan KF Lin", "table": "A05", "note": "", "group": "default"}, {"id": 144, "dept": "JIR020", "name": "Devika Verma", "table": "B51", "note": "", "group": "default"}, {"id": 145, "dept": "JIR020", "name": "Devina Evanty Andriani", "table": "B51", "note": "", "group": "default"}, {"id": 146, "dept": "JIR020", "name": "Shuoyuan Liu", "table": "B51", "note": "", "group": "default"}, {"id": 147, "dept": "JIR020", "name": "Jackson Lin", "table": "B51", "note": "", "group": "default"}, {"id": 148, "dept": "JIR020", "name": "Carole Yu", "table": "A05", "note": "主辦人", "group": "default"}];
+const PEOPLE = [{"id": 1, "dept": "JI0000", "name": "Petter SH Chen", "table": "B15", "note": "", "group": "green"}, {"id": 2, "dept": "JIR800", "name": "Charles Pan", "table": "B15", "note": "", "group": "green"}, {"id": 3, "dept": "JIR700", "name": "Tim Fan", "table": "B15", "note": "", "group": "green"}, {"id": 4, "dept": "JIR900", "name": "Jay Lin", "table": "B15", "note": "", "group": "green"}, {"id": 5, "dept": "JIR730", "name": "Bean Lin", "table": "B16", "note": "", "group": "green"}, {"id": 6, "dept": "JIR730", "name": "Teresa SF Liu", "table": "B16", "note": "", "group": "green"}, {"id": 7, "dept": "JIR730", "name": "Stacy Chang", "table": "B16", "note": "", "group": "green"}, {"id": 8, "dept": "JIR730", "name": "CK Liu", "table": "B16", "note": "", "group": "green"}, {"id": 9, "dept": "JI0720", "name": "Sandy Chang", "table": "B17", "note": "", "group": "green"}, {"id": 10, "dept": "JI0720", "name": "Yolanda Cheng", "table": "B17", "note": "", "group": "green"}, {"id": 11, "dept": "JI0720", "name": "Cathy Chen", "table": "B17", "note": "", "group": "green"}, {"id": 12, "dept": "JI0720", "name": "Apple GW Guan", "table": "B17", "note": "", "group": "green"}, {"id": 13, "dept": "JIR610", "name": "Jack L Lin", "table": "B21", "note": "", "group": "green"}, {"id": 14, "dept": "JIR610", "name": "Hsinyi Chen", "table": "B21", "note": "", "group": "green"}, {"id": 15, "dept": "JIR610", "name": "Chinwei Chen", "table": "B21", "note": "", "group": "green"}, {"id": 16, "dept": "JI0710", "name": "Dana Chen", "table": "B21", "note": "", "group": "green"}, {"id": 17, "dept": "JI0720", "name": "Kelly Huang", "table": "B21", "note": "", "group": "green"}, {"id": 18, "dept": "JI0720", "name": "Sandy Chen", "table": "B21", "note": "", "group": "green"}, {"id": 19, "dept": "JIR820", "name": "Haokeng Wei", "table": "B22", "note": "", "group": "green"}, {"id": 20, "dept": "JIR820", "name": "Julio Liu", "table": "B22", "note": "", "group": "green"}, {"id": 21, "dept": "JIR820", "name": "James ZD Lee", "table": "B22", "note": "", "group": "green"}, {"id": 22, "dept": "JIR730", "name": "Tumy Hsu", "table": "B22", "note": "", "group": "green"}, {"id": 23, "dept": "JIR730", "name": "Roleana Wang", "table": "B22", "note": "", "group": "green"}, {"id": 24, "dept": "JIR730", "name": "Raymond Kuo", "table": "B22", "note": "", "group": "green"}, {"id": 25, "dept": "JIR800", "name": "Guangyi Hung", "table": "B23", "note": "", "group": "green"}, {"id": 26, "dept": "JIR810", "name": "Yuna Lin", "table": "B23", "note": "", "group": "green"}, {"id": 27, "dept": "JIR810", "name": "Tsunghan Yu", "table": "B23", "note": "", "group": "green"}, {"id": 28, "dept": "JIR810", "name": "Vincent CC Lin", "table": "B23", "note": "", "group": "green"}, {"id": 29, "dept": "JIR810", "name": "Ariel Jin", "table": "B23", "note": "", "group": "green"}, {"id": 30, "dept": "JIR820", "name": "Aken Liao", "table": "B23", "note": "", "group": "green"}, {"id": 31, "dept": "JIR030", "name": "Yungyu Chen", "table": "A50", "note": "", "group": "default"}, {"id": 32, "dept": "JIR030", "name": "Jacky Lee", "table": "A50", "note": "", "group": "default"}, {"id": 33, "dept": "JIR030", "name": "Aga Huang", "table": "A50", "note": "", "group": "default"}, {"id": 34, "dept": "JIR110", "name": "Daniel CH Huang", "table": "A30", "note": "", "group": "default"}, {"id": 35, "dept": "JIR110", "name": "Brian Chiu", "table": "A02", "note": "", "group": "blue"}, {"id": 36, "dept": "JIR110", "name": "Tiffany Lu", "table": "A30", "note": "", "group": "default"}, {"id": 37, "dept": "JIR120", "name": "Kyo Chen", "table": "A30", "note": "", "group": "default"}, {"id": 38, "dept": "JIR120", "name": "Vincent Lee", "table": "A30", "note": "", "group": "default"}, {"id": 39, "dept": "JIR120", "name": "Yingzi Liu", "table": "A20", "note": "", "group": "default"}, {"id": 40, "dept": "JIR120", "name": "Amy Yang", "table": "A20", "note": "", "group": "default"}, {"id": 41, "dept": "JIR120", "name": "Garnet Lin", "table": "A20", "note": "", "group": "default"}, {"id": 42, "dept": "JIR120", "name": "Jim Lu", "table": "A20", "note": "", "group": "default"}, {"id": 43, "dept": "JIR130", "name": "Abel Yang", "table": "A10", "note": "", "group": "default"}, {"id": 44, "dept": "JIR130", "name": "Aaron Chen", "table": "A10", "note": "", "group": "default"}, {"id": 45, "dept": "JIR130", "name": "Zack YL Weng", "table": "A10", "note": "", "group": "default"}, {"id": 46, "dept": "JIR130", "name": "Rachel Liao", "table": "A10", "note": "", "group": "default"}, {"id": 47, "dept": "JIR110", "name": "Luke Lu", "table": "A01", "note": "自費", "group": "purple"}, {"id": 48, "dept": "JIR210", "name": "Roy Chiou", "table": "A01", "note": "", "group": "purple"}, {"id": 49, "dept": "JIR210", "name": "Chiashing Li", "table": "A01", "note": "", "group": "purple"}, {"id": 50, "dept": "JIR210", "name": "Frank FU Wang", "table": "A01", "note": "", "group": "purple"}, {"id": 51, "dept": "JIR210", "name": "Emily Huang", "table": "A01", "note": "", "group": "purple"}, {"id": 52, "dept": "JIR210", "name": "Eric Wang", "table": "A01", "note": "", "group": "purple"}, {"id": 53, "dept": "JIR220", "name": "Eddie Liang", "table": "A02", "note": "", "group": "blue"}, {"id": 54, "dept": "JIR220", "name": "George Huang", "table": "A02", "note": "", "group": "blue"}, {"id": 55, "dept": "JIR220", "name": "Jason HM Chang", "table": "A02", "note": "", "group": "blue"}, {"id": 56, "dept": "JIR220", "name": "Vicky Chou", "table": "A02", "note": "", "group": "blue"}, {"id": 57, "dept": "JIR900", "name": "Denis KY Teng", "table": "A50", "note": "", "group": "default"}, {"id": 58, "dept": "JIR230", "name": "Sophie SS Chen", "table": "A02", "note": "自費", "group": "blue"}, {"id": 59, "dept": "JIR230", "name": "Ted Li", "table": "A22", "note": "", "group": "default"}, {"id": 60, "dept": "JIR310", "name": "Allen YC Chen", "table": "A05", "note": "", "group": "default"}, {"id": 61, "dept": "JIR310", "name": "Barry MK Hsu", "table": "B61", "note": "", "group": "default"}, {"id": 62, "dept": "JIR310", "name": "Gary TM Chen", "table": "B61", "note": "素食", "group": "default"}, {"id": 63, "dept": "JIR310", "name": "Olivia Lo", "table": "B61", "note": "", "group": "default"}, {"id": 64, "dept": "JIR310", "name": "Wesley Huang", "table": "B61", "note": "", "group": "default"}, {"id": 65, "dept": "JIR320", "name": "Kelton Hsieh", "table": "B62", "note": "", "group": "default"}, {"id": 66, "dept": "JIR320", "name": "Hannah Chen", "table": "B62", "note": "", "group": "default"}, {"id": 67, "dept": "JIR320", "name": "Arvin Liao", "table": "B62", "note": "", "group": "default"}, {"id": 68, "dept": "JIR320", "name": "Roy WJ Chen", "table": "B62", "note": "", "group": "default"}, {"id": 69, "dept": "JIR320", "name": "Allen YL Cheng", "table": "B62", "note": "", "group": "default"}, {"id": 70, "dept": "JIR330", "name": "Frank Ku", "table": "B62", "note": "", "group": "default"}, {"id": 71, "dept": "JIR350", "name": "Anna Hsieh", "table": "A05", "note": "", "group": "default"}, {"id": 72, "dept": "JIR330", "name": "Willy Lee", "table": "A05", "note": "", "group": "default"}, {"id": 73, "dept": "JIR330", "name": "Winnie CL Cheang", "table": "A05", "note": "", "group": "default"}, {"id": 74, "dept": "JIR350", "name": "Gary Xu", "table": "A05", "note": "自費", "group": "default"}, {"id": 75, "dept": "JIR310", "name": "Sam Shiu", "table": "A05", "note": "自費", "group": "default"}, {"id": 76, "dept": "JIR350", "name": "John Lu", "table": "B63", "note": "", "group": "default"}, {"id": 77, "dept": "JIR350", "name": "Courtney Lee", "table": "B63", "note": "", "group": "default"}, {"id": 78, "dept": "JIR350", "name": "Chunhao Chang", "table": "B63", "note": "", "group": "default"}, {"id": 79, "dept": "JIR350", "name": "CH Wu", "table": "B63", "note": "", "group": "default"}, {"id": 80, "dept": "JIR631", "name": "Joyce Yao", "table": "B68", "note": "", "group": "default"}, {"id": 81, "dept": "JIR631", "name": "Carly Lin", "table": "B68", "note": "", "group": "default"}, {"id": 82, "dept": "JIR631", "name": "Abby Liao", "table": "B68", "note": "", "group": "default"}, {"id": 83, "dept": "JIR631", "name": "Zhengzuo Chen", "table": "B68", "note": "", "group": "default"}, {"id": 84, "dept": "JIR632", "name": "Yuntung Liu", "table": "B67", "note": "", "group": "default"}, {"id": 85, "dept": "JIR632", "name": "Vivian Chin", "table": "B67", "note": "", "group": "default"}, {"id": 86, "dept": "JIR632", "name": "Lucy Peng", "table": "B67", "note": "", "group": "default"}, {"id": 87, "dept": "JIR632", "name": "Jerry CW Hsu", "table": "B67", "note": "", "group": "default"}, {"id": 88, "dept": "JIR632", "name": "Andrea Lee", "table": "B67", "note": "", "group": "default"}, {"id": 89, "dept": "JIR632", "name": "Abegail Malabanan", "table": "B67", "note": "", "group": "default"}, {"id": 90, "dept": "JIR632", "name": "Anny Ko", "table": "B66", "note": "", "group": "default"}, {"id": 91, "dept": "JIR633", "name": "Alan MC Huang", "table": "B66", "note": "", "group": "default"}, {"id": 92, "dept": "JIR633", "name": "Yu Hui Yang", "table": "B66", "note": "", "group": "default"}, {"id": 93, "dept": "JIR633", "name": "Tingwen Lin", "table": "B66", "note": "", "group": "default"}, {"id": 94, "dept": "JIR633", "name": "Tina Fan", "table": "B55", "note": "", "group": "default"}, {"id": 95, "dept": "JIR633", "name": "Yinhao Peng", "table": "B55", "note": "", "group": "default"}, {"id": 96, "dept": "JIR633", "name": "Alice Fang", "table": "B55", "note": "", "group": "default"}, {"id": 97, "dept": "JIR635", "name": "Renee Huang", "table": "B55", "note": "", "group": "default"}, {"id": 98, "dept": "JIR635", "name": "Anita Ma", "table": "B56", "note": "", "group": "default"}, {"id": 99, "dept": "JIR635", "name": "Doris Dai", "table": "B56", "note": "", "group": "default"}, {"id": 100, "dept": "JIR635", "name": "Eva Ku", "table": "B56", "note": "", "group": "default"}, {"id": 101, "dept": "JIR640", "name": "Yuzu Lin", "table": "B56", "note": "", "group": "default"}, {"id": 102, "dept": "JIR650", "name": "Yann Peng", "table": "B57", "note": "", "group": "default"}, {"id": 103, "dept": "JIR650", "name": "Kenny Lin", "table": "B57", "note": "", "group": "default"}, {"id": 104, "dept": "JIR650", "name": "Amy Peng", "table": "B57", "note": "", "group": "default"}, {"id": 105, "dept": "JIR650", "name": "Jeff Hung", "table": "B57", "note": "", "group": "default"}, {"id": 106, "dept": "JIR650", "name": "Joey Yang", "table": "B58", "note": "", "group": "default"}, {"id": 107, "dept": "JI0620", "name": "Noah Hsieh", "table": "B58", "note": "", "group": "default"}, {"id": 108, "dept": "JI0620", "name": "Vincent WW Chen", "table": "B58", "note": "", "group": "default"}, {"id": 109, "dept": "JI0620", "name": "Ashley Sun", "table": "B58", "note": "", "group": "default"}, {"id": 110, "dept": "JI0620", "name": "Jamie Shen", "table": "B59", "note": "", "group": "default"}, {"id": 111, "dept": "JI0620", "name": "Jeroen Li", "table": "B59", "note": "", "group": "default"}, {"id": 112, "dept": "JI0620", "name": "Jin Lin", "table": "B59", "note": "", "group": "default"}, {"id": 113, "dept": "JI0620", "name": "Hannah Du", "table": "B59", "note": "", "group": "default"}, {"id": 114, "dept": "JIR400", "name": "Martin Hu", "table": "B53", "note": "素食", "group": "default"}, {"id": 115, "dept": "JIR410", "name": "Norick Lee", "table": "A21", "note": "", "group": "default"}, {"id": 116, "dept": "JIR410", "name": "Stanley Chen", "table": "A21", "note": "", "group": "default"}, {"id": 117, "dept": "JIR410", "name": "Yuder Li", "table": "A21", "note": "", "group": "default"}, {"id": 118, "dept": "JIR410", "name": "Joe Tsao", "table": "A21", "note": "", "group": "default"}, {"id": 119, "dept": "JIR410", "name": "Kai Hong", "table": "A23", "note": "", "group": "default"}, {"id": 120, "dept": "JIR410", "name": "Julie Kuo", "table": "A23", "note": "", "group": "default"}, {"id": 121, "dept": "JIR410", "name": "James Liu", "table": "A23", "note": "", "group": "default"}, {"id": 122, "dept": "JIR410", "name": "Jay Huang", "table": "A23", "note": "", "group": "default"}, {"id": 123, "dept": "JIR420", "name": "Tommy CS Chen", "table": "A03", "note": "", "group": "default"}, {"id": 124, "dept": "JIR420", "name": "Franklin Lin", "table": "A03", "note": "", "group": "default"}, {"id": 125, "dept": "JIR420", "name": "Georgie Chen", "table": "A03", "note": "", "group": "default"}, {"id": 126, "dept": "JIR420", "name": "Craig Wu", "table": "A03", "note": "", "group": "default"}, {"id": 127, "dept": "JIR420", "name": "Yihung Chen", "table": "A03", "note": "", "group": "default"}, {"id": 128, "dept": "JIR420", "name": "Zack Lin", "table": "A03", "note": "", "group": "default"}, {"id": 129, "dept": "JIR420", "name": "Max Chin", "table": "A25", "note": "", "group": "default"}, {"id": 130, "dept": "JIR420", "name": "Phoebe Lee", "table": "A25", "note": "", "group": "default"}, {"id": 131, "dept": "JIR430", "name": "Ken CH Chuang", "table": "B53", "note": "", "group": "default"}, {"id": 132, "dept": "JIR430", "name": "Sean Wu", "table": "B53", "note": "", "group": "default"}, {"id": 133, "dept": "JIR430", "name": "David Hsu", "table": "B53", "note": "", "group": "default"}, {"id": 134, "dept": "JIR510", "name": "Stone Lin", "table": "B52", "note": "", "group": "default"}, {"id": 135, "dept": "JIR510", "name": "Elaine Chiu", "table": "B52", "note": "", "group": "default"}, {"id": 136, "dept": "JIR510", "name": "Huichung Cheng", "table": "B52", "note": "", "group": "default"}, {"id": 137, "dept": "JIR520", "name": "Claire Lin", "table": "B51", "note": "", "group": "default"}, {"id": 138, "dept": "JIR520", "name": "JY Guo", "table": "B52", "note": "", "group": "default"}, {"id": 139, "dept": "JIR520", "name": "Zoe Cheng", "table": "B51", "note": "", "group": "default"}, {"id": 140, "dept": "JIR520", "name": "Peiching Huang", "table": "B51", "note": "", "group": "default"}, {"id": 141, "dept": "JIR530", "name": "Jason Liu", "table": "B65", "note": "素食", "group": "default"}, {"id": 142, "dept": "JIR530", "name": "Hoching Lin", "table": "B65", "note": "", "group": "default"}, {"id": 143, "dept": "JIR530", "name": "Alan KF Lin", "table": "B65", "note": "", "group": "default"}, {"id": 144, "dept": "JIR020", "name": "Devika Verma", "table": "A26", "note": "", "group": "default"}, {"id": 145, "dept": "JIR020", "name": "Devina Evanty Andriani", "table": "A26", "note": "", "group": "default"}, {"id": 146, "dept": "JIR020", "name": "Shuoyuan Liu", "table": "A26", "note": "", "group": "default"}, {"id": 147, "dept": "JIR020", "name": "Jackson Lin", "table": "A26", "note": "", "group": "default"}, {"id": 148, "dept": "JIR020", "name": "Carole Yu", "table": "A25", "note": "主辦人", "group": "default"}];
 const TABLE_CAP = {"A21": 4, "A22": 2, "A23": 4, "A25": 4, "A26": 4, "A01": 6, "A02": 6, "A03": 6, "A05": 6, "A30": 4, "A50": 4, "A10": 4, "A20": 4, "B68": 4, "B67": 6, "B66": 4, "B65": 4, "B63": 4, "B62": 6, "B61": 5, "B59": 4, "B58": 4, "B57": 4, "B56": 4, "B55": 4, "B53": 4, "B52": 4, "B51": 4, "B21": 6, "B22": 6, "B23": 6, "B17": 4, "B16": 4, "B15": 4};
 
 const TABLE_LAYOUT = [
@@ -357,12 +333,16 @@ const TABLE_LAYOUT = [
 
 const BY_TABLE = {};
 for (const t of Object.keys(TABLE_CAP)) BY_TABLE[t] = [];
-for (const p of PEOPLE) BY_TABLE[p.table].push(p);
+const UNASSIGNED = [];
+for (const p of PEOPLE) {
+  if (p.table && BY_TABLE[p.table]) BY_TABLE[p.table].push(p);
+  else UNASSIGNED.push(p);
+}
 
 const depts = [...new Set(PEOPLE.map(p => p.dept))].sort();
 const deptSelect = document.getElementById("deptSelect");
 for (const d of depts) {
-  const count = PEOPLE.filter(p => p.dept === d && p.note !== "不會出席").length;
+  const count = PEOPLE.filter(p => p.dept === d).length;
   const opt = document.createElement("option");
   opt.value = d;
   opt.textContent = `${d}（${count}人）`;
@@ -379,7 +359,6 @@ function renderNoteBadge(note) {
   if (note === "自費") return `<span class="badge badge-self">自費</span>`;
   if (note === "主辦人") return `<span class="badge badge-host">主辦人</span>`;
   if (note === "素食") return `<span class="badge badge-veg">🥬 素食</span>`;
-  if (note === "不會出席") return `<span class="badge badge-absent">不會出席</span>`;
   return `<span class="badge badge-dept">${note}</span>`;
 }
 
@@ -389,7 +368,6 @@ const tableEls = {};
 
 for (const cfg of TABLE_LAYOUT) {
   const members = BY_TABLE[cfg.id] || [];
-  const attending = members.filter(m => m.note !== "不會出席");
   const cap = TABLE_CAP[cfg.id];
   const g = document.createElementNS(SVG_NS, "g");
   g.classList.add("tbl-group");
@@ -399,7 +377,7 @@ for (const cfg of TABLE_LAYOUT) {
   if (grp === "green") g.classList.add("grp-green");
   if (grp === "purple") g.classList.add("grp-purple");
   if (grp === "blue") g.classList.add("grp-blue");
-  if (attending.length < cap) g.classList.add("has-spare");
+  if (members.length < cap) g.classList.add("has-spare");
 
   let cx, cy;
   if (cfg.type === "circle") {
@@ -424,10 +402,10 @@ for (const cfg of TABLE_LAYOUT) {
 
   const tSub = document.createElementNS(SVG_NS, "text");
   tSub.setAttribute("class", "tbl-sub"); tSub.setAttribute("x", cx); tSub.setAttribute("y", cy + 8);
-  tSub.textContent = `${attending.length}/${cap}`;
+  tSub.textContent = `${members.length}/${cap}`;
   g.appendChild(tSub);
 
-  const uniqDepts = [...new Set(attending.map(m => m.dept))];
+  const uniqDepts = [...new Set(members.map(m => m.dept))];
   if (uniqDepts.length === 1 && (cfg.w >= 48 || cfg.r >= 28)) {
     const tDept = document.createElementNS(SVG_NS, "text");
     tDept.setAttribute("class", "tbl-dept"); tDept.setAttribute("x", cx); tDept.setAttribute("y", cy + 21);
@@ -447,7 +425,7 @@ function selectTable(tableId, personId = null, pulse = false) {
     el.classList.toggle("active", id === tableId);
     el.classList.remove("pulse");
   }
-  if (pulse && tableEls[tableId]) {
+  if (pulse && tableId && tableEls[tableId]) {
     void tableEls[tableId].offsetWidth;
     tableEls[tableId].classList.add("pulse");
   }
@@ -457,22 +435,43 @@ function selectTable(tableId, personId = null, pulse = false) {
 function renderDetail(tableId) {
   const card = document.getElementById("detailCard");
   if (!tableId) {
+    if (activePersonId) {
+      const p = PEOPLE.find(x => x.id === activePersonId);
+      if (p) {
+        card.innerHTML = `
+          <div class="detail-header">
+            <h2 class="detail-title">機動／未指定桌號</h2>
+            <span class="detail-cap">${p.note || "待安排"}</span>
+          </div>
+          <ul class="member-list">
+            <li class="member-item hit">
+              <div>
+                <div class="member-name">${p.name}</div>
+                <div class="member-meta">
+                  <span>#${p.id}</span>
+                  <span class="badge badge-dept">${p.dept}</span>
+                  ${renderNoteBadge(p.note)}
+                </div>
+              </div>
+            </li>
+          </ul>`;
+        return;
+      }
+    }
     card.innerHTML = `<div class="detail-empty"><div style="font-size:2rem;margin-bottom:8px;">🪑</div><div>請點擊左側平面圖上的任一桌位<br>或於上方搜尋姓名／部門</div></div>`;
     return;
   }
   const members = BY_TABLE[tableId] || [];
-  const attendingCount = members.filter(m => m.note !== "不會出席").length;
   const cap = TABLE_CAP[tableId];
-  const spare = cap - attendingCount;
+  const spare = cap - members.length;
   const q = currentQuery.trim().toLowerCase();
 
   const itemsHtml = members.map(m => {
-    const isAbsent = m.note === "不會出席";
     const isHit = (activePersonId && m.id === activePersonId) ||
                   (q && (m.name.toLowerCase().includes(q) || m.dept.toLowerCase().includes(q) || (m.note && m.note.toLowerCase().includes(q)))) ||
                   (currentDept && m.dept === currentDept);
     return `
-      <li class="member-item ${isAbsent ? "absent" : ""} ${isHit ? "hit" : ""}">
+      <li class="member-item ${isHit ? "hit" : ""}">
         <div>
           <div class="member-name">${m.name}</div>
           <div class="member-meta">
@@ -485,13 +484,13 @@ function renderDetail(tableId) {
   }).join("");
 
   const spareHtml = spare > 0
-    ? `<div style="margin-top:10px;font-size:0.84rem;color:#059669;font-weight:600;">✨ 本桌實際出席 ${attendingCount} 人，尚有 ${spare} 個空位</div>`
+    ? `<div style="margin-top:10px;font-size:0.84rem;color:#059669;font-weight:600;">✨ 本桌尚有 ${spare} 個空位</div>`
     : "";
 
   card.innerHTML = `
     <div class="detail-header">
       <h2 class="detail-title">桌號 ${tableId}</h2>
-      <span class="detail-cap">${attendingCount} / ${cap} 人</span>
+      <span class="detail-cap">${members.length} / ${cap} 人</span>
     </div>
     <ul class="member-list">${itemsHtml}</ul>
     ${spareHtml}
@@ -505,7 +504,7 @@ function getFilteredPeople() {
     if (!q) return true;
     return p.name.toLowerCase().includes(q) ||
            p.dept.toLowerCase().includes(q) ||
-           p.table.toLowerCase().includes(q) ||
+           (p.table && p.table.toLowerCase().includes(q)) ||
            (p.note && p.note.toLowerCase().includes(q)) ||
            String(p.id) === q;
   });
@@ -514,7 +513,7 @@ function getFilteredPeople() {
 function updateAll() {
   const filtered = getFilteredPeople();
   const isFiltering = Boolean(currentQuery.trim() || currentDept);
-  const matchedTables = new Set(filtered.map(p => p.table));
+  const matchedTables = new Set(filtered.filter(p => p.table).map(p => p.table));
 
   for (const [id, el] of Object.entries(tableEls)) {
     el.classList.toggle("matched", isFiltering && matchedTables.has(id));
@@ -532,17 +531,17 @@ function updateAll() {
     } else {
       resChips.innerHTML = filtered.map(p => `
         <div class="result-chip ${activePersonId === p.id ? "active" : ""}" onclick="jumpToPerson(${p.id}, '${p.table}')">
-          <span class="chip-table">${p.table}</span>
-          <strong style="${p.note==='不會出席'?'text-decoration:line-through;color:#64748b;':''}">${p.name}</strong>
+          <span class="chip-table ${p.table ? "" : "tbd"}">${p.table || "機動"}</span>
+          <strong>${p.name}</strong>
           <span class="chip-dept">${p.dept}</span>
           ${renderNoteBadge(p.note)}
         </div>
       `).join("");
     }
     if (filtered.length === 1) {
-      selectTable(filtered[0].table, filtered[0].id, true);
+      selectTable(filtered[0].table || null, filtered[0].id, true);
     } else if (activeTable && !matchedTables.has(activeTable)) {
-      selectTable(filtered[0]?.table || null, null);
+      selectTable(filtered.find(x => x.table)?.table || null, null);
     } else if (activeTable) {
       renderDetail(activeTable);
     }
@@ -557,8 +556,8 @@ function updateAll() {
 
 window.jumpToPerson = function(personId, tableId) {
   switchView("map");
-  selectTable(tableId, personId, true);
-  document.getElementById("floorplan").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  selectTable(tableId || null, personId, Boolean(tableId));
+  if (tableId) document.getElementById("floorplan").scrollIntoView({ behavior: "smooth", block: "nearest" });
 };
 
 window.jumpToTable = function(tableId) {
@@ -579,15 +578,13 @@ function renderGrid(matchedTables, isFiltering) {
   const list = isFiltering ? order.filter(t => matchedTables.has(t)) : order;
   const q = currentQuery.trim().toLowerCase();
 
-  grid.innerHTML = list.map(t => {
+  let htmlStr = list.map(t => {
     const members = BY_TABLE[t] || [];
-    const attendingCount = members.filter(m => m.note !== "不會出席").length;
     const cap = TABLE_CAP[t];
     const items = members.map(m => {
-      const isAbsent = m.note === "不會出席";
       const hit = (q && (m.name.toLowerCase().includes(q) || m.dept.toLowerCase().includes(q) || (m.note && m.note.toLowerCase().includes(q)))) || (currentDept && m.dept === currentDept);
-      return `<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 6px;border-radius:6px;gap:6px;${hit?'background:#fef3c7;font-weight:700;':''}${isAbsent?'opacity:0.55;':''}">
-        <span style="${isAbsent?'text-decoration:line-through;':''}">${m.name} ${renderNoteBadge(m.note)}</span>
+      return `<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 6px;border-radius:6px;gap:6px;${hit?'background:#fef3c7;font-weight:700;':''}">
+        <span>${m.name} ${renderNoteBadge(m.note)}</span>
         <span style="color:#64748b;font-size:0.8rem;">${m.dept}</span>
       </div>`;
     }).join("");
@@ -595,21 +592,30 @@ function renderGrid(matchedTables, isFiltering) {
       <div class="t-card" onclick="jumpToTable('${t}')">
         <div class="t-card-head">
           <span class="t-card-id">${t}</span>
-          <span class="t-card-cap">${attendingCount} / ${cap} 人</span>
+          <span class="t-card-cap">${members.length} / ${cap} 人</span>
         </div>
         <div>${items}</div>
       </div>`;
   }).join("");
+
+  if (UNASSIGNED.length > 0 && !isFiltering) {
+    const uItems = UNASSIGNED.map(m => `<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 6px;">
+      <span>${m.name} ${renderNoteBadge(m.note)}</span>
+      <span style="color:#64748b;font-size:0.8rem;">${m.dept}</span>
+    </div>`).join("");
+    htmlStr += `<div class="t-card"><div class="t-card-head"><span class="t-card-id">機動／未指定</span><span class="t-card-cap">${UNASSIGNED.length} 人</span></div><div>${uItems}</div></div>`;
+  }
+  grid.innerHTML = htmlStr;
 }
 
 function renderList(filtered) {
   const tbody = document.getElementById("listBody");
   tbody.innerHTML = filtered.map(p => `
-    <tr class="${p.note==='不會出席'?'row-absent':''}">
+    <tr>
       <td>${p.id}</td>
       <td>${p.dept}</td>
       <td><strong>${p.name}</strong></td>
-      <td><a class="table-link" onclick="jumpToPerson(${p.id}, '${p.table}')">${p.table}</a></td>
+      <td>${p.table ? `<a class="table-link" onclick="jumpToPerson(${p.id}, '${p.table}')">${p.table}</a>` : `<span style="color:#64748b;">機動</span>`}</td>
       <td>${renderNoteBadge(p.note)}</td>
     </tr>
   `).join("");
